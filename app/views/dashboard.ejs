@@ -1,0 +1,243 @@
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-white-50 text-uppercase mb-1">
+                            Total Products
+                        </div>
+                        <div class="stat-number"><%= stats.totals.products %></div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-box fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-white-50 text-uppercase mb-1">
+                            Total Categories
+                        </div>
+                        <div class="stat-number"><%= stats.totals.categories %></div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-tags fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-white-50 text-uppercase mb-1">
+                            Total Subcategories
+                        </div>
+                        <div class="stat-number"><%= stats.totals.subcategories %></div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-list fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-white-50 text-uppercase mb-1">
+                            Total Users
+                        </div>
+                        <div class="stat-number"><%= stats.totals.users %></div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Products by Category</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="productsByCategoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Users by Role</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="usersByRoleChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Products and Categories -->
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Recent Products</h6>
+            </div>
+            <div class="card-body">
+                <% if (stats.recentProducts && stats.recentProducts.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.recentProducts.forEach(product => { %>
+                                    <tr>
+                                        <td><%= product.name %></td>
+                                        <td><%= product.categoryName %> / <%= product.subcategoryName %></td>
+                                        <td>$<%= product.price.toFixed(2) %></td>
+                                        <td><%= new Date(product.createdAt).toLocaleDateString() %></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <p class="text-muted">No products found.</p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Categories with Subcategory Counts</h6>
+            </div>
+            <div class="card-body">
+                <% if (stats.categoriesWithSubcategoryCounts && stats.categoriesWithSubcategoryCounts.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Subcategories</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% stats.categoriesWithSubcategoryCounts.forEach(category => { %>
+                                    <tr>
+                                        <td><%= category.name %></td>
+                                        <td>
+                                            <span class="badge bg-primary"><%= category.subcategoryCount %></span>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <p class="text-muted">No categories found.</p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Products by Category Chart
+const productsByCategoryCtx = document.getElementById('productsByCategoryChart').getContext('2d');
+const productsByCategoryChart = new Chart(productsByCategoryCtx, {
+    type: 'bar',
+    data: {
+        labels: <%- JSON.stringify(stats.productsByCategory.map(item => item.categoryName)) %>,
+        datasets: [{
+            label: 'Products',
+            data: <%- JSON.stringify(stats.productsByCategory.map(item => item.productCount)) %>,
+            backgroundColor: 'rgba(102, 126, 234, 0.8)',
+            borderColor: 'rgba(102, 126, 234, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+
+// Users by Role Chart
+const usersByRoleCtx = document.getElementById('usersByRoleChart').getContext('2d');
+const usersByRoleChart = new Chart(usersByRoleCtx, {
+    type: 'doughnut',
+    data: {
+        labels: <%- JSON.stringify(stats.usersByRole.map(item => item._id)) %>,
+        datasets: [{
+            data: <%- JSON.stringify(stats.usersByRole.map(item => item.count)) %>,
+            backgroundColor: [
+                'rgba(102, 126, 234, 0.8)',
+                'rgba(118, 75, 162, 0.8)',
+                'rgba(255, 99, 132, 0.8)',
+                'rgba(54, 162, 235, 0.8)',
+                'rgba(255, 206, 86, 0.8)'
+            ],
+            borderColor: [
+                'rgba(102, 126, 234, 1)',
+                'rgba(118, 75, 162, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+</script>
